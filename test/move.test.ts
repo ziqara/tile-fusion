@@ -60,3 +60,13 @@ test("move не меняет исходное поле", () => {
   move(grid, "left");
   assert.deepEqual(grid, copy);
 });
+
+test("влево: три одинаковых подряд, сливаются два левых", () => {
+  const grid = [[2, 2, 2, 4], zeros, zeros, zeros];
+  assert.deepEqual(move(grid, "left")[0], [4, 2, 4, 0]);
+});
+
+test("вправо: три одинаковых подряд, сливаются два правых", () => {
+  const grid = [[4, 2, 2, 2], zeros, zeros, zeros];
+  assert.deepEqual(move(grid, "right")[0], [0, 4, 2, 4]);
+});
