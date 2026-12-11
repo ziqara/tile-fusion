@@ -6,6 +6,11 @@ export function columnOrRow(matrix: Grid, i: number): Row {
   return result;
 }
 
+export function toColumns(grid: Grid): Grid {
+  const indexes: number[] = Array.from({ length: grid.length }, (_, i) => i);
+  return indexes.map((index) => columnOrRow(grid, index));
+}
+
 function findZeroIndexes(row: Row): number[] {
   return row
     .map((value, index) => (value === 0 ? index : -1))
@@ -32,14 +37,13 @@ export function shiftGrid(grid: Grid, way: Way): Grid {
   }
 
   if (way === "top" || way === "bottom") {
-    const indexes: number[] = Array.from({ length: grid.length }, (_, i) => i);
-    const columns = indexes.map((index) => columnOrRow(grid, index));
+    const columns = toColumns(grid);
     for (let i = 0; i < grid.length; i++) {
       let row = columns[i];
       way === "top" && resultForHeight.push(changeLeftOrTop(row));
       way === "bottom" && resultForHeight.push(changeRightOrBottom(row));
     }
-    return indexes.map((index) => columnOrRow(resultForHeight, index));
+    return toColumns(resultForHeight);
   }
 
   return grid;

@@ -1,4 +1,4 @@
-import { columnOrRow, findEmpty } from "./gridWorking.ts";
+import { findEmpty, toColumns } from "./gridWorking.ts";
 import type { Grid, Row } from "./types.ts";
 
 export function win(grid: Grid): boolean {
@@ -14,9 +14,8 @@ function checkMerge(row: Row): boolean {
 }
 
 export function loss(grid: Grid): boolean {
-  const indexes: number[] = Array.from({ length: grid.length }, (_, i) => i);
   if (findEmpty(grid).length === 0) {
-    const columns = indexes.map((index) => columnOrRow(grid, index));
+    const columns = toColumns(grid);
     return (
       !columns.some((row) => checkMerge(row)) &&
       !grid.some((row) => checkMerge(row))
