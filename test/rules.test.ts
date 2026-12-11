@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loss, win } from "../src/core/rulesWorking.ts";
+import { loss, win } from "../src/core/rules.ts";
 
 const stuck = [
   [2, 4, 2, 4],

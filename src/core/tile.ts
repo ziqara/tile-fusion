@@ -1,4 +1,4 @@
-import { findEmpty } from "./gridWorking.ts";
+import { findEmpty } from "./grid.ts";
 import type { Address, Grid } from "./types.ts";
 
 const PROBABILITY_OF_TWO = 0.65;

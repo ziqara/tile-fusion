@@ -1,4 +1,4 @@
-import { shiftGrid } from "./gridWorking.ts";
+import { shiftGrid } from "./grid.ts";
 import type { Grid, Row, Way } from "./types.ts";
 
 function sameRow(a: Row, b: Row): boolean {

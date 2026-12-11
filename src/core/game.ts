@@ -1,6 +1,6 @@
-import { move } from "./moveWorking.ts";
-import { loss, win } from "./rulesWorking.ts";
-import { addRandomTile } from "./tileWorking.ts";
+import { move } from "./move.ts";
+import { loss, win } from "./rules.ts";
+import { addRandomTile } from "./tile.ts";
 import type { GameResult, Grid, Way } from "./types.ts";
 
 export function game(grid: Grid, way: Way): GameResult {
