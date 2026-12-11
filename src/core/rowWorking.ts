@@ -25,10 +25,6 @@ export function changeLeftOrTop(row: Row): Row {
 }
 
 export function changeRightOrBottom(row: Row): Row {
-  const withoutZeros = [...row].reverse().filter((value) => value !== 0);
-  const result = merge(withoutZeros);
-  while (result.length < row.length) {
-    result.push(0);
-  }
-  return result.reverse();
+  const reversed = row.toReversed();
+  return changeLeftOrTop(reversed).reverse();
 }
