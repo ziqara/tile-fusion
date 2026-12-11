@@ -1,3 +1,5 @@
+import type { Grid } from "./types.ts";
+
 export function random(cellsAddress: number[][]): number[] | null {
   if (cellsAddress.length === 0) return null;
   const index = Math.floor(Math.random() * cellsAddress.length);
@@ -10,10 +12,10 @@ export function randomFourOrTwo(): number {
 }
 
 export function numberToEmptyCell(
-  grid: number[][],
+  grid: Grid,
   pairs: number[],
   value: number,
-): number[][] {
+): Grid {
   const copyGrid = grid.map((e) => [...e]);
   copyGrid[pairs[0]][pairs[1]] = value;
   return copyGrid;

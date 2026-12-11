@@ -1,21 +1,22 @@
 import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking.ts";
+import type { Grid, Row, Way } from "./types.ts";
 
-export function columnOrRow(matrix: number[][], i: number): number[] {
+export function columnOrRow(matrix: Grid, i: number): Row {
   const result = matrix.map((e) => e[i]);
   return result;
 }
 
-function find(row: number[]): number[] {
+function find(row: Row): number[] {
   return row.map((e, i) => (e === 0 ? i : -1)).filter((e) => e !== -1);
 }
 
-export function findEmpty(grid: number[][]): number[][] {
+export function findEmpty(grid: Grid): number[][] {
   return grid.flatMap((row, rowIndex) =>
     find(row).map((col) => [rowIndex, col]),
   );
 }
 
-export function toWay(grid: number[][], way: string): number[][] {
+export function toWay(grid: Grid, way: Way): Grid {
   let resultForSide = [];
   let resultForHeight = [];
 
