@@ -1,25 +1,25 @@
-import { columnOrRow, findEmpty } from "./gridWorking";
+import { findEmpty, toColumns } from "./gridWorking.ts";
+import type { Grid, Row } from "./types.ts";
 
-export function win(grid: number[][]): boolean {
-  return grid.some((row) => row.includes(2048));
+const WIN_TILE = 2048;
+
+export function win(grid: Grid): boolean {
+  return grid.some((row) => row.includes(WIN_TILE));
 }
 
-function checkMerge(row: number[]): boolean {
-  const deletedNulls = row.filter((e) => e !== 0);
-  for (let i = 0; i < deletedNulls.length - 1; i++) {
-    if (deletedNulls[i] === deletedNulls[i + 1]) return true;
+function checkMerge(row: Row): boolean {
+  const withoutZeros = row.filter((value) => value !== 0);
+  for (let i = 0; i < withoutZeros.length - 1; i++) {
+    if (withoutZeros[i] === withoutZeros[i + 1]) return true;
   }
   return false;
 }
 
-export function loss(grid: number[][]): boolean {
-  const size: number[] = Array.from({ length: grid.length }, (_, i) => i);
-  if (findEmpty(grid).length === 0) {
-    const columnns = size.map((i) => columnOrRow(grid, i));
-    return (
-      !columnns.some((row) => checkMerge(row)) &&
-      !grid.some((row) => checkMerge(row))
-    );
-  }
-  return false;
+export function loss(grid: Grid): boolean {
+  if (findEmpty(grid).length > 0) return false;
+  const columns = toColumns(grid);
+  return (
+    !columns.some((row) => checkMerge(row)) &&
+    !grid.some((row) => checkMerge(row))
+  );
 }

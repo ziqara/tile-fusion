@@ -1,14 +1,17 @@
-import { toWay } from "./gridWorking";
+import { shiftGrid } from "./gridWorking.ts";
+import type { Grid, Row, Way } from "./types.ts";
 
-function sameRow(a: number[], b: number[]): boolean {
-  return a.length === b.length && a.every((e, index) => e === b[index]);
+function sameRow(a: Row, b: Row): boolean {
+  return a.length === b.length && a.every((value, index) => value === b[index]);
 }
 
-function sameGrid(a: number[][], b: number[][]): boolean {
-  return a.length === b.length && a.every((e, index) => sameRow(e, b[index]));
+function sameGrid(a: Grid, b: Grid): boolean {
+  return (
+    a.length === b.length && a.every((row, index) => sameRow(row, b[index]))
+  );
 }
 
-export function move(grid: number[][], way: string): number[][] {
-  const newGrid = toWay(grid, way);
+export function move(grid: Grid, way: Way): Grid {
+  const newGrid = shiftGrid(grid, way);
   return sameGrid(grid, newGrid) ? grid : newGrid;
 }

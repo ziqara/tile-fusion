@@ -1,20 +1,20 @@
-export function random(cellsAddress: number[][]): number[] | null {
-  if (cellsAddress.length === 0) return null;
-  const index = Math.floor(Math.random() * cellsAddress.length);
-  return cellsAddress[index];
+import type { Address, Grid } from "./types.ts";
+
+const PROBABILITY_OF_TWO = 0.65;
+
+export function randomAddress(addresses: Address[]): Address | null {
+  if (addresses.length === 0) return null;
+  const index = Math.floor(Math.random() * addresses.length);
+  return addresses[index];
 }
 
 export function randomFourOrTwo(): number {
-  const random = Math.random();
-  return random < 0.65 ? 2 : 4;
+  return Math.random() < PROBABILITY_OF_TWO ? 2 : 4;
 }
 
-export function numberToEmptyCell(
-  grid: number[][],
-  pairs: number[],
-  value: number,
-): number[][] {
-  const copyGrid = grid.map((e) => [...e]);
-  copyGrid[pairs[0]][pairs[1]] = value;
+export function setCell(grid: Grid, address: Address, value: number): Grid {
+  const copyGrid = grid.map((row) => [...row]);
+  const [row, col] = address;
+  copyGrid[row][col] = value;
   return copyGrid;
 }

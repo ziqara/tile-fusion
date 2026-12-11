@@ -1,5 +1,7 @@
-function merge(row: number[]): number[] {
-  const result: number[] = [];
+import type { Row } from "./types.ts";
+
+function merge(row: Row): Row {
+  const result: Row = [];
   let i = 0;
   while (i < row.length) {
     if (row[i] === row[i + 1]) {
@@ -13,20 +15,16 @@ function merge(row: number[]): number[] {
   return result;
 }
 
-export function changeLeftOrTop(row: number[]): number[] {
-  const deletedNulls = row.filter((number) => number !== 0);
-  const result = merge(deletedNulls);
+export function changeLeftOrTop(row: Row): Row {
+  const withoutZeros = row.filter((value) => value !== 0);
+  const result = merge(withoutZeros);
   while (result.length < row.length) {
     result.push(0);
   }
   return result;
 }
 
-export function changeRightOrBottom(row: number[]): number[] {
-  const deletedNulls = [...row].reverse().filter((number) => number !== 0);
-  const result = merge(deletedNulls);
-  while (result.length < row.length) {
-    result.push(0);
-  }
-  return result.reverse();
+export function changeRightOrBottom(row: Row): Row {
+  const reversed = row.toReversed();
+  return changeLeftOrTop(reversed).reverse();
 }
