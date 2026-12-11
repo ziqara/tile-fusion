@@ -11,3 +11,10 @@ export function game(grid: Grid, way: Way): GameResult {
   if (loss(nextGrid)) return { grid: nextGrid, status: "loss" };
   return { grid: nextGrid, status: "playing" };
 }
+
+export function start(size: number): Grid {
+  const emptyGrid = Array.from({ length: size }, () =>
+    Array.from({ length: size }, () => 0),
+  );
+  return addRandomTile(addRandomTile(emptyGrid));
+}
