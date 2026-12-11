@@ -1,8 +1,10 @@
 import { findEmpty, toColumns } from "./gridWorking.ts";
 import type { Grid, Row } from "./types.ts";
 
+const WIN_TILE = 2048;
+
 export function win(grid: Grid): boolean {
-  return grid.some((row) => row.includes(2048));
+  return grid.some((row) => row.includes(WIN_TILE));
 }
 
 function checkMerge(row: Row): boolean {
@@ -14,12 +16,10 @@ function checkMerge(row: Row): boolean {
 }
 
 export function loss(grid: Grid): boolean {
-  if (findEmpty(grid).length === 0) {
-    const columns = toColumns(grid);
-    return (
-      !columns.some((row) => checkMerge(row)) &&
-      !grid.some((row) => checkMerge(row))
-    );
-  }
-  return false;
+  if (findEmpty(grid).length > 0) return false;
+  const columns = toColumns(grid);
+  return (
+    !columns.some((row) => checkMerge(row)) &&
+    !grid.some((row) => checkMerge(row))
+  );
 }

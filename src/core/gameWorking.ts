@@ -13,7 +13,5 @@ export function game(grid: Grid, way: Way): GameResult {
   if (address === null) return { grid: movedGrid, status: "playing" };
   const nextGrid = setCell(movedGrid, address, randomFourOrTwo());
   if (loss(nextGrid)) return { grid: nextGrid, status: "loss" };
-  else {
-    return { grid: nextGrid, status: "playing" };
-  }
+  return { grid: nextGrid, status: "playing" };
 }

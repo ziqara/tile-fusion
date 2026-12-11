@@ -2,8 +2,7 @@ import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking.ts";
 import type { Address, Grid, Row, Way } from "./types.ts";
 
 export function columnOrRow(matrix: Grid, i: number): Row {
-  const result = matrix.map((row) => row[i]);
-  return result;
+  return matrix.map((row) => row[i]);
 }
 
 export function toColumns(grid: Grid): Grid {
@@ -31,9 +30,5 @@ export function shiftGrid(grid: Grid, way: Way): Grid {
     return grid.map((row) => shift(row));
   }
 
-  if (way === "top" || way === "bottom") {
-    return toColumns(toColumns(grid).map((row) => shift(row)));
-  }
-
-  return grid;
+  return toColumns(toColumns(grid).map((row) => shift(row)));
 }
