@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { game } from "../src/core/gameWorking.ts";
+import { game } from "../src/core/game.ts";
 
 const zeros = [0, 0, 0, 0];
 

@@ -1,4 +1,4 @@
-import { findEmpty, toColumns } from "./gridWorking.ts";
+import { findEmpty, toColumns } from "./grid.ts";
 import type { Grid, Row } from "./types.ts";
 
 const WIN_TILE = 2048;

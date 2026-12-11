@@ -1,4 +1,4 @@
-import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking.ts";
+import { changeLeftOrTop, changeRightOrBottom } from "./row.ts";
 import type { Address, Grid, Row, Way } from "./types.ts";
 
 export function columnOrRow(matrix: Grid, i: number): Row {

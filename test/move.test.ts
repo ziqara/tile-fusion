@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { move } from "../src/core/moveWorking.ts";
+import { move } from "../src/core/move.ts";
 
 const zeros = [0, 0, 0, 0];
 
