@@ -1,8 +1,18 @@
 import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking";
 
-function columnOrRow(matrix: number[][], i: number): number[] {
+export function columnOrRow(matrix: number[][], i: number): number[] {
   const result = matrix.map((e) => e[i]);
   return result;
+}
+
+function find(row: number[]): number[] {
+  return row.map((e, i) => (e === 0 ? i : -1)).filter((e) => e !== -1);
+}
+
+export function findEmpty(grid: number[][]): number[][] {
+  return grid.flatMap((row, rowIndex) =>
+    find(row).map((col) => [rowIndex, col]),
+  );
 }
 
 export function toWay(grid: number[][], way: string): number[][] {
