@@ -24,26 +24,15 @@ export function findEmpty(grid: Grid): Address[] {
 }
 
 export function shiftGrid(grid: Grid, way: Way): Grid {
-  let resultForSide = [];
-  let resultForHeight = [];
+  const shift =
+    way === "left" || way === "top" ? changeLeftOrTop : changeRightOrBottom;
 
   if (way === "left" || way === "right") {
-    for (let i = 0; i < grid.length; i++) {
-      let row = grid[i];
-      way === "left" && resultForSide.push(changeLeftOrTop(row));
-      way === "right" && resultForSide.push(changeRightOrBottom(row));
-    }
-    return resultForSide;
+    return grid.map((row) => shift(row));
   }
 
   if (way === "top" || way === "bottom") {
-    const columns = toColumns(grid);
-    for (let i = 0; i < grid.length; i++) {
-      let row = columns[i];
-      way === "top" && resultForHeight.push(changeLeftOrTop(row));
-      way === "bottom" && resultForHeight.push(changeRightOrBottom(row));
-    }
-    return toColumns(resultForHeight);
+    return toColumns(toColumns(grid).map((row) => shift(row)));
   }
 
   return grid;
