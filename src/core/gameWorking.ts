@@ -1,7 +1,7 @@
-import { findEmpty } from "./gridWorking";
-import { move } from "./moveWorking";
-import { loss, win } from "./rulesWorking";
-import { numberToEmptyCell, random, randomFourOrTwo } from "./tileWorking";
+import { findEmpty } from "./gridWorking.ts";
+import { move } from "./moveWorking.ts";
+import { loss, win } from "./rulesWorking.ts";
+import { numberToEmptyCell, random, randomFourOrTwo } from "./tileWorking.ts";
 
 export function game(
   grid: number[][],

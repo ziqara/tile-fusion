@@ -1,4 +1,4 @@
-import { toWay } from "./gridWorking";
+import { toWay } from "./gridWorking.ts";
 
 function sameRow(a: number[], b: number[]): boolean {
   return a.length === b.length && a.every((e, index) => e === b[index]);

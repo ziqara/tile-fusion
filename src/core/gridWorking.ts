@@ -1,4 +1,4 @@
-import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking";
+import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking.ts";
 
 export function columnOrRow(matrix: number[][], i: number): number[] {
   const result = matrix.map((e) => e[i]);

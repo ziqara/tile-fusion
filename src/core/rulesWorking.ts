@@ -1,4 +1,4 @@
-import { columnOrRow, findEmpty } from "./gridWorking";
+import { columnOrRow, findEmpty } from "./gridWorking.ts";
 
 export function win(grid: number[][]): boolean {
   return grid.some((row) => row.includes(2048));
