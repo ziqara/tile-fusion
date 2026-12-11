@@ -6,19 +6,19 @@ export function win(grid: Grid): boolean {
 }
 
 function checkMerge(row: Row): boolean {
-  const deletedNulls = row.filter((e) => e !== 0);
-  for (let i = 0; i < deletedNulls.length - 1; i++) {
-    if (deletedNulls[i] === deletedNulls[i + 1]) return true;
+  const withoutZeros = row.filter((value) => value !== 0);
+  for (let i = 0; i < withoutZeros.length - 1; i++) {
+    if (withoutZeros[i] === withoutZeros[i + 1]) return true;
   }
   return false;
 }
 
 export function loss(grid: Grid): boolean {
-  const size: number[] = Array.from({ length: grid.length }, (_, i) => i);
+  const indexes: number[] = Array.from({ length: grid.length }, (_, i) => i);
   if (findEmpty(grid).length === 0) {
-    const columnns = size.map((i) => columnOrRow(grid, i));
+    const columns = indexes.map((index) => columnOrRow(grid, index));
     return (
-      !columnns.some((row) => checkMerge(row)) &&
+      !columns.some((row) => checkMerge(row)) &&
       !grid.some((row) => checkMerge(row))
     );
   }

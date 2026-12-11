@@ -2,21 +2,23 @@ import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking.ts";
 import type { Address, Grid, Row, Way } from "./types.ts";
 
 export function columnOrRow(matrix: Grid, i: number): Row {
-  const result = matrix.map((e) => e[i]);
+  const result = matrix.map((row) => row[i]);
   return result;
 }
 
-function find(row: Row): number[] {
-  return row.map((e, i) => (e === 0 ? i : -1)).filter((e) => e !== -1);
+function findZeroIndexes(row: Row): number[] {
+  return row
+    .map((value, index) => (value === 0 ? index : -1))
+    .filter((index) => index !== -1);
 }
 
 export function findEmpty(grid: Grid): Address[] {
   return grid.flatMap((row, rowIndex): Address[] =>
-    find(row).map((col): Address => [rowIndex, col]),
+    findZeroIndexes(row).map((col): Address => [rowIndex, col]),
   );
 }
 
-export function toWay(grid: Grid, way: Way): Grid {
+export function shiftGrid(grid: Grid, way: Way): Grid {
   let resultForSide = [];
   let resultForHeight = [];
 
@@ -30,14 +32,14 @@ export function toWay(grid: Grid, way: Way): Grid {
   }
 
   if (way === "top" || way === "bottom") {
-    const size: number[] = Array.from({ length: grid.length }, (_, i) => i);
-    const columns = size.map((e) => columnOrRow(grid, e));
+    const indexes: number[] = Array.from({ length: grid.length }, (_, i) => i);
+    const columns = indexes.map((index) => columnOrRow(grid, index));
     for (let i = 0; i < grid.length; i++) {
       let row = columns[i];
       way === "top" && resultForHeight.push(changeLeftOrTop(row));
       way === "bottom" && resultForHeight.push(changeRightOrBottom(row));
     }
-    return size.map((e) => columnOrRow(resultForHeight, e));
+    return indexes.map((index) => columnOrRow(resultForHeight, index));
   }
 
   return grid;

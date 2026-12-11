@@ -16,8 +16,8 @@ function merge(row: Row): Row {
 }
 
 export function changeLeftOrTop(row: Row): Row {
-  const deletedNulls = row.filter((number) => number !== 0);
-  const result = merge(deletedNulls);
+  const withoutZeros = row.filter((value) => value !== 0);
+  const result = merge(withoutZeros);
   while (result.length < row.length) {
     result.push(0);
   }
@@ -25,8 +25,8 @@ export function changeLeftOrTop(row: Row): Row {
 }
 
 export function changeRightOrBottom(row: Row): Row {
-  const deletedNulls = [...row].reverse().filter((number) => number !== 0);
-  const result = merge(deletedNulls);
+  const withoutZeros = [...row].reverse().filter((value) => value !== 0);
+  const result = merge(withoutZeros);
   while (result.length < row.length) {
     result.push(0);
   }
