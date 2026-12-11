@@ -1,5 +1,5 @@
 import { changeLeftOrTop, changeRightOrBottom } from "./rowWorking.ts";
-import type { Grid, Row, Way } from "./types.ts";
+import type { Address, Grid, Row, Way } from "./types.ts";
 
 export function columnOrRow(matrix: Grid, i: number): Row {
   const result = matrix.map((e) => e[i]);
@@ -10,9 +10,9 @@ function find(row: Row): number[] {
   return row.map((e, i) => (e === 0 ? i : -1)).filter((e) => e !== -1);
 }
 
-export function findEmpty(grid: Grid): number[][] {
-  return grid.flatMap((row, rowIndex) =>
-    find(row).map((col) => [rowIndex, col]),
+export function findEmpty(grid: Grid): Address[] {
+  return grid.flatMap((row, rowIndex): Address[] =>
+    find(row).map((col): Address => [rowIndex, col]),
   );
 }
 
