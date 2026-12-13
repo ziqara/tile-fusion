@@ -98,7 +98,25 @@ a:hover {
   text-decoration: underline;
 }
 
+.cells {
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: gray;
+  border: #1f2937 solid 1px;
+  border-radius: 15px;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: white;
+}
+
 .rows {
   display: flex;
-  gap: 20px;
+  gap: 1rem;
 }

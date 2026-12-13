@@ -7,7 +7,7 @@ interface MainGridProps {
 export function MainGrid({ grid }: MainGridProps) {
   return (
     <>
-      <ul>
+      <ul className="grid">
         {grid.map((row, i) => (
           <li className="rows" key={i}>
             {row.map((cell, j) => (

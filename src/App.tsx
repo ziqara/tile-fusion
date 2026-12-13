@@ -39,7 +39,7 @@ function App() {
         <>
           <PlayButtons onMove={move} />
           <button onClick={() => setShowSizes((prev) => !prev)}>
-            Попробовать снова
+            Выбрать другое поле
           </button>
         </>
       )}
