@@ -3,6 +3,7 @@ import type { GameResult, Way } from "./core/types";
 import { game, start } from "./core/game.ts";
 import { PlayButtons } from "./components/PlayButtons.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
+import { MainGrid } from "./components/MainGrid.tsx";
 
 function App() {
   const [gameResult, setGameResult] = useState<GameResult>({
@@ -33,19 +34,10 @@ function App() {
     <>
       {notStarted && <StartScreen onStart={startGame} />}
       {!notStarted && <button onClick={() => resetGame()}>Заново</button>}
+
       <PlayButtons onMove={move} />
 
-      <ul>
-        {gameResult.grid.map((row, i) => (
-          <li className="rows" key={i}>
-            {row.map((cell, j) => (
-              <span key={j} className="cells">
-                {cell}
-              </span>
-            ))}
-          </li>
-        ))}
-      </ul>
+      <MainGrid grid={gameResult.grid} />
     </>
   );
 }
