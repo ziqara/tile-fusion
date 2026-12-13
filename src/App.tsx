@@ -22,10 +22,17 @@ function App() {
     setGameResult({ grid: start(size), status: "playing" });
   }
 
+  function resetGame() {
+    setGameResult({
+      grid: [[]],
+      status: "playing",
+    });
+  }
+
   return (
     <>
       {notStarted && <StartScreen onStart={startGame} />}
-
+      {!notStarted && <button onClick={() => resetGame()}>Заново</button>}
       <PlayButtons onMove={move} />
 
       <ul>
