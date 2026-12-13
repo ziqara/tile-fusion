@@ -34,7 +34,7 @@ function App() {
   return (
     <>
       {notStarted && <StartScreen onStart={startGame} />}
-
+      <MainGrid grid={gameResult.grid} />
       {!notStarted && (
         <>
           <PlayButtons onMove={move} />
@@ -45,8 +45,6 @@ function App() {
       )}
 
       {showSizes && <ChoiceButtons onStart={changeSize} />}
-
-      <MainGrid grid={gameResult.grid} />
     </>
   );
 }

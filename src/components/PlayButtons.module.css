@@ -1,0 +1,31 @@
+.playButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: grid;
+  grid-template-areas:
+    ". top ."
+    "left . right"
+    ". bottom .";
+}
+
+.playButtons button {
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top {
+  grid-area: top;
+}
+.left {
+  grid-area: left;
+}
+.right {
+  grid-area: right;
+}
+.bottom {
+  grid-area: bottom;
+}
