@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { GameResult, Way } from "./core/types";
+import type { GameResult, GameStatus, Way } from "./core/types";
 import { game, start } from "./core/game.ts";
 import { PlayButtons } from "./components/PlayButtons.tsx";
 import { ChoiceButtons } from "./components/ChoiceButtons.tsx";
@@ -17,8 +17,15 @@ function App() {
   const notStarted =
     gameResult.grid.length === 0 || gameResult.grid[0].length === 0;
 
+  const RESULT_TEXT: Record<GameStatus, string> = {
+    playing: "",
+    win: "Победа",
+    loss: "Поражение",
+  };
+
   function move(way: Way) {
     if (notStarted) return;
+    if (gameResult.status !== "playing") return;
     setGameResult(game(gameResult.grid, way));
   }
 
@@ -33,6 +40,8 @@ function App() {
 
   return (
     <>
+      <p>{RESULT_TEXT[gameResult.status]}</p>
+
       {notStarted && <StartScreen onStart={startGame} />}
       <MainGrid grid={gameResult.grid} />
       {!notStarted && (
@@ -40,6 +49,13 @@ function App() {
           <PlayButtons onMove={move} />
           <button onClick={() => setShowSizes((prev) => !prev)}>
             Выбрать другое поле
+          </button>
+          <button
+            onClick={() => {
+              startGame(gameResult.grid.length);
+            }}
+          >
+            Заново
           </button>
         </>
       )}
