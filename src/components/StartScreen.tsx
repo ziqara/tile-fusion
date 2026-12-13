@@ -1,21 +1,14 @@
-import { useState } from "react";
+import { ChoiceButtons } from "./ChoiceButtons";
 
 interface StartScreenProps {
   onStart: (size: number) => void;
 }
 
 export function StartScreen({ onStart }: StartScreenProps) {
-  const [startValue, setStartValue] = useState<string>("");
-
   return (
-    <>
-      <input
-        placeholder="Введите размер поля"
-        value={startValue}
-        onChange={(e) => setStartValue(e.target.value)}
-      />
-
-      <button onClick={() => onStart(Number(startValue))}>Начать игру</button>
-    </>
+    <div>
+      <span>Выбери размер поля и начни играть</span>
+      <ChoiceButtons onStart={onStart} />
+    </div>
   );
 }
