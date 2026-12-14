@@ -27,16 +27,17 @@ function App() {
       <p>{RESULT_TEXT[gameResult.status]}</p>
 
       {notStarted && <StartScreen onStart={startGame} />}
-      <MainGrid grid={gameResult.grid} />
       {!notStarted && (
         <>
+          <MainGrid grid={gameResult.grid} />
           <PlayButtons onMove={move} />
           <button onClick={() => setShowSizes((prev) => !prev)}>
             Выбрать другое поле
           </button>
           <button
-            onClick={() => {
+            onClick={(e) => {
               startGame(gameResult.grid.length);
+              e.currentTarget.blur();
             }}
           >
             Заново

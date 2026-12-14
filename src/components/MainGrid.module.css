@@ -1,0 +1,94 @@
+/* --tile-2: #2a2a2a;
+--tile-4: #353535;
+--tile-8: #444444;
+--tile-16: #555555;
+--tile-32: #666666;
+--tile-64: #7a7a7a;
+--tile-128: #8f8f8f;
+--tile-256: #a8a8a8;
+--tile-512: #c2c2c2;
+--tile-1024: #dcdcdc;
+--tile-2048: #f5f5f5; */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: white;
+  background-color: var(--secondary);
+  padding: 1rem;
+  border: var(--bordercolor) solid 2px;
+  border-radius: 15px;
+}
+
+.rows {
+  display: flex;
+  gap: 1rem;
+}
+
+.cells {
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: gray;
+  border: var(--bordercolor) solid 2px;
+  border-radius: 15px;
+}
+
+.tile-0 {
+  background-color: var(--cell-empty);
+  color: transparent;
+}
+
+.tile-128,
+.tile-256,
+.tile-512,
+.tile-1024,
+.tile-2048 {
+  color: var(--tile-text-dark);
+}
+
+.tile-2,
+.tile-4,
+.tile-8,
+.tile-16,
+.tile-32,
+.tile-64 {
+  color: var(--tile-text-light);
+}
+
+.tile-2 {
+  background-color: var(--tile-2);
+}
+.tile-4 {
+  background-color: var(--tile-4);
+}
+.tile-8 {
+  background-color: var(--tile-8);
+}
+.tile-16 {
+  background-color: var(--tile-16);
+}
+.tile-32 {
+  background-color: var(--tile-32);
+}
+.tile-64 {
+  background-color: var(--tile-64);
+}
+.tile-128 {
+  background-color: var(--tile-128);
+}
+.tile-256 {
+  background-color: var(--tile-256);
+}
+.tile-512 {
+  background-color: var(--tile-512);
+}
+.tile-1024 {
+  background-color: var(--tile-1024);
+}
+.tile-2048 {
+  background-color: var(--tile-2048);
+}
