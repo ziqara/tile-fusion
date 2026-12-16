@@ -1,0 +1,24 @@
+.choicePanel {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Кнопки размера — квадратные плитки */
+.choicePanel button {
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-color: var(--bordercolor);
+  background-color: var(--cell-empty);
+}
+
+/* При наведении не инвертируем цвета: если фон и цифра меняются навстречу друг другу,
+   посередине анимации оба серые и цифра «мигает». Только светлее фон и рамка. */
+.choicePanel button:hover {
+  border-color: var(--text);
+  background-color: var(--tile-4);
+  color: var(--text);
+}

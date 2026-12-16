@@ -1,0 +1,50 @@
+/* Крестовина: сетка 3×3, пустые клетки — точки */
+.playButtons {
+  display: grid;
+  grid-template-columns: repeat(3, 3.25rem);
+  grid-template-rows: repeat(3, 3.25rem);
+  gap: 0.4rem;
+  grid-template-areas:
+    ".    top    ."
+    "left .      right"
+    ".    bottom .";
+}
+
+/* На компьютере (есть мышь с наведением) играют клавиатурой — крестовину прячем.
+   На телефоне и планшете (палец, наведения нет) она видна. */
+@media (hover: hover) and (pointer: fine) {
+  .playButtons {
+    display: none;
+  }
+}
+
+.playButtons button {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--bordercolor);
+  color: var(--accent);
+}
+
+.playButtons button:hover {
+  border-color: var(--accent);
+  background-color: var(--cell-empty);
+  color: var(--text);
+}
+
+.top {
+  grid-area: top;
+}
+.left {
+  grid-area: left;
+}
+.right {
+  grid-area: right;
+}
+.bottom {
+  grid-area: bottom;
+}

@@ -1,0 +1,138 @@
+/* Поле. Размер подстраивается под экран и под число клеток:
+   --n — сколько клеток в строке (4, 6 или 8), --board — ширина поля. */
+.grid {
+  --n: 4;
+  --board: min(92vw, 30rem);
+  --gap: calc(var(--board) / var(--n) * 0.12);
+  --cell: calc((var(--board) - var(--gap) * (var(--n) + 1)) / var(--n));
+
+  width: var(--board);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--gap);
+  background-color: var(--secondary);
+  border: 1px solid var(--bordercolor);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+/* :has смотрит, есть ли в поле 6-я или 8-я строка, и меняет --n */
+.grid:has(> .rows:nth-child(6)) {
+  --n: 6;
+}
+.grid:has(> .rows:nth-child(8)) {
+  --n: 8;
+}
+
+.rows {
+  display: flex;
+  gap: var(--gap);
+}
+
+.cells {
+  width: var(--cell);
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--cell) * 0.16);
+  font-size: calc(var(--cell) * 0.42);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  user-select: none;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+/* Плитка с числом появляется «пружинкой»: срабатывает, когда клетка создаётся заново
+   (ключ в MainGrid меняется вместе с числом — новая плитка, сдвиг или слияние) */
+.cells:not(.tile-0) {
+  animation: pop 0.18s ease-out both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Кто просил меньше движения в настройках системы — без анимации */
+@media (prefers-reduced-motion: reduce) {
+  .cells:not(.tile-0) {
+    animation: none;
+  }
+}
+
+/* Четырёхзначные числа мельче, чтобы влезали */
+.tile-1024,
+.tile-2048 {
+  font-size: calc(var(--cell) * 0.32);
+}
+
+.tile-0 {
+  background-color: var(--cell-empty);
+}
+
+.tile-2,
+.tile-4,
+.tile-8,
+.tile-16,
+.tile-32,
+.tile-64 {
+  color: var(--tile-text-light);
+}
+
+.tile-128,
+.tile-256,
+.tile-512,
+.tile-1024,
+.tile-2048 {
+  color: var(--tile-text-dark);
+}
+
+.tile-2 {
+  background-color: var(--tile-2);
+}
+.tile-4 {
+  background-color: var(--tile-4);
+}
+.tile-8 {
+  background-color: var(--tile-8);
+}
+.tile-16 {
+  background-color: var(--tile-16);
+}
+.tile-32 {
+  background-color: var(--tile-32);
+}
+.tile-64 {
+  background-color: var(--tile-64);
+}
+.tile-128 {
+  background-color: var(--tile-128);
+}
+.tile-256 {
+  background-color: var(--tile-256);
+}
+.tile-512 {
+  background-color: var(--tile-512);
+}
+.tile-1024 {
+  background-color: var(--tile-1024);
+}
+.tile-2048 {
+  background-color: var(--tile-2048);
+  box-shadow:
+    0 0 0 2px var(--secondary),
+    0 0 0 4px var(--tile-2048);
+}
