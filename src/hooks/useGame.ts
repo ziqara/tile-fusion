@@ -34,7 +34,13 @@ export function useGame() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const way = KEY_TEXT[event.key];
-      if (isWay(way)) move(way);
+      if (!isWay(way)) return;
+      // Стрелки не прокручивают страницу, а кнопка, на которую кликали, теряет фокус
+      event.preventDefault();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+      move(way);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);

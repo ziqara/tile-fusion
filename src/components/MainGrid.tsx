@@ -13,7 +13,9 @@ export function MainGrid({ grid }: MainGridProps) {
           <li className={styles.rows} key={i}>
             {row.map((cell, j) => (
               <span
-                key={j}
+                // ключ меняется вместе с числом: React создаёт клетку заново,
+                // и CSS-анимация появления срабатывает только на изменившихся плитках
+                key={`${j}-${cell}`}
                 className={`${styles.cells} ${styles[`tile-${cell}`]}`}
               >
                 {cell === 0 ? "" : cell}

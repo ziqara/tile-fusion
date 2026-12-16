@@ -1,0 +1,60 @@
+/* Экран игры: сверху кнопки, под ними выбор размера, поле, крестовина */
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.toolbar button {
+  border-color: var(--bordercolor);
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+}
+
+/* Кнопка «Размер поля», пока выбор открыт */
+.toolbar .active {
+  border-color: var(--text);
+}
+
+/* Обёртка поля: от неё отсчитывается плашка результата */
+.board {
+  position: relative;
+}
+
+/* Плашка «Победа» / «Поражение» поверх поля */
+.result {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: calc(var(--radius) * 1.5);
+  background-color: rgb(11 11 11 / 0.78);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.3s ease both;
+}
+
+.result p {
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.result button {
+  border-color: var(--text);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

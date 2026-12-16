@@ -5,6 +5,7 @@ import { ChoiceButtons } from "./components/ChoiceButtons.tsx";
 import { MainGrid } from "./components/MainGrid.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { useGame } from "./hooks/useGame.ts";
+import styles from "./App.module.css";
 
 const RESULT_TEXT: Record<GameStatus, string> = {
   playing: "",
@@ -19,34 +20,43 @@ function App() {
 
   function changeSize(size: number) {
     startGame(size);
-    setShowSizes((prev) => !prev);
+    setShowSizes(false);
   }
 
-  return (
-    <>
-      <p>{RESULT_TEXT[gameResult.status]}</p>
+  function restart() {
+    startGame(gameResult.grid.length);
+    setShowSizes(false);
+  }
 
-      {notStarted && <StartScreen onStart={startGame} />}
-      {!notStarted && (
-        <>
-          <MainGrid grid={gameResult.grid} />
-          <PlayButtons onMove={move} />
-          <button onClick={() => setShowSizes((prev) => !prev)}>
-            Выбрать другое поле
-          </button>
-          <button
-            onClick={(e) => {
-              startGame(gameResult.grid.length);
-              e.currentTarget.blur();
-            }}
-          >
-            Заново
-          </button>
-        </>
-      )}
+  if (notStarted) return <StartScreen onStart={startGame} />;
+
+  return (
+    <div className={styles.game}>
+      <div className={styles.toolbar}>
+        <button onClick={restart}>Заново</button>
+        <button
+          className={showSizes ? styles.active : ""}
+          onClick={() => setShowSizes((prev) => !prev)}
+        >
+          Размер поля
+        </button>
+      </div>
 
       {showSizes && <ChoiceButtons onStart={changeSize} />}
-    </>
+
+      <div className={styles.board}>
+        <MainGrid grid={gameResult.grid} />
+
+        {gameResult.status !== "playing" && (
+          <div className={styles.result}>
+            <p>{RESULT_TEXT[gameResult.status]}</p>
+            <button onClick={restart}>Ещё раз</button>
+          </div>
+        )}
+      </div>
+
+      <PlayButtons onMove={move} />
+    </div>
   );
 }
 
