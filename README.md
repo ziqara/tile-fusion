@@ -2,7 +2,7 @@
 
 Игра со сдвигом и слиянием плиток в духе 2048: React + TypeScript + Vite.
 
-**Демо:** _ссылка появится после выкладки на Vercel_
+**Играть:** https://ziqara-tile-fusion.vercel.app
 
 ## Как играть
 
