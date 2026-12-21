@@ -43,6 +43,9 @@ function App() {
 
   if (notStarted) return <StartScreen onStart={startGame} />;
 
+  const min = String(Math.floor(secondsOfGame.current / 60)).padStart(2, "0");
+  const sec = String(secondsOfGame.current % 60).padStart(2, "0");
+
   return (
     <div className={styles.game}>
       <div className={styles.toolbar}>
@@ -61,7 +64,9 @@ function App() {
 
         {gameResult.status !== "playing" && (
           <div className={styles.result}>
-            <p>{secondsOfGame.current}</p>
+            <p>
+              Время: {min}:{sec}
+            </p>
             <p>{RESULT_TEXT[gameResult.status]}</p>
             <button onClick={restart}>Ещё раз</button>
           </div>
