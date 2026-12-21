@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type GameStatus } from "./core/types";
 import { PlayButtons } from "./components/PlayButtons.tsx";
 import { ChoiceButtons } from "./components/ChoiceButtons.tsx";
@@ -15,20 +15,36 @@ const RESULT_TEXT: Record<GameStatus, string> = {
 
 function App() {
   const [showSizes, setShowSizes] = useState<boolean>(false);
+  const secondsOfGame = useRef(0);
 
-  const { startGame, gameResult, notStarted, move } = useGame();
+  const { startGame, gameResult, notStarted, move, started } = useGame();
+
+  useEffect(() => {
+    if (gameResult.status === "playing" && started) {
+      const id = setInterval(
+        () => (secondsOfGame.current = secondsOfGame.current + 1),
+        1000,
+      );
+      return () => clearInterval(id);
+    }
+  }, [gameResult.status, started]);
 
   function changeSize(size: number) {
     startGame(size);
     setShowSizes(false);
+    secondsOfGame.current = 0;
   }
 
   function restart() {
     startGame(gameResult.grid.length);
     setShowSizes(false);
+    secondsOfGame.current = 0;
   }
 
   if (notStarted) return <StartScreen onStart={startGame} />;
+
+  const min = String(Math.floor(secondsOfGame.current / 60)).padStart(2, "0");
+  const sec = String(secondsOfGame.current % 60).padStart(2, "0");
 
   return (
     <div className={styles.game}>
@@ -41,7 +57,6 @@ function App() {
           Размер поля
         </button>
       </div>
-
       {showSizes && <ChoiceButtons onStart={changeSize} />}
 
       <div className={styles.board}>
@@ -49,6 +64,9 @@ function App() {
 
         {gameResult.status !== "playing" && (
           <div className={styles.result}>
+            <p>
+              Время: {min}:{sec}
+            </p>
             <p>{RESULT_TEXT[gameResult.status]}</p>
             <button onClick={restart}>Ещё раз</button>
           </div>

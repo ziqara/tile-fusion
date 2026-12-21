@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useReducer } from "react";
 import { isWay, type GameResult, type Way } from "../core/types";
 import { game, start } from "../core/game";
 
@@ -14,21 +14,37 @@ const KEY_TEXT: Record<string, Way> = {
   a: "left",
 };
 
+type GameState = GameResult & { started: boolean };
+
+type GameAction = { type: "start"; size: number } | { type: "move"; way: Way };
+
+function reducer(state: GameState, action: GameAction): GameState {
+  switch (action.type) {
+    case "start":
+      return { grid: start(action.size), status: "playing", started: false };
+
+    case "move":
+      if (state.grid.length === 0 || state.grid[0].length === 0) return state;
+      if (state.status !== "playing") return state;
+      return { ...game(state.grid, action.way), started: true };
+  }
+}
+
 export function useGame() {
-  const [gameResult, setGameResult] = useState<GameResult>({
+  const [state, dispatch] = useReducer(reducer, {
     grid: [[]],
     status: "playing",
+    started: false,
   });
 
-  const notStarted =
-    gameResult.grid.length === 0 || gameResult.grid[0].length === 0;
+  const notStarted = state.grid.length === 0 || state.grid[0].length === 0;
 
   function move(way: Way) {
-    setGameResult((prev) => {
-      if (prev.grid.length === 0 || prev.grid[0].length === 0) return prev;
-      if (prev.status !== "playing") return prev;
-      return game(prev.grid, way);
-    });
+    dispatch({ type: "move", way });
+  }
+
+  function startGame(size: number) {
+    dispatch({ type: "start", size });
   }
 
   useEffect(() => {
@@ -46,9 +62,11 @@ export function useGame() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  function startGame(size: number) {
-    setGameResult({ grid: start(size), status: "playing" });
-  }
-
-  return { startGame, gameResult, notStarted, move };
+  return {
+    startGame,
+    gameResult: state,
+    notStarted,
+    move,
+    started: state.started,
+  };
 }
