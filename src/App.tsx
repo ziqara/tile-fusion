@@ -16,8 +16,8 @@ const RESULT_TEXT: Record<GameStatus, string> = {
 function App() {
   const [showSizes, setShowSizes] = useState<boolean>(false);
   const secondsOfGame = useRef(0);
-
   const { startGame, gameResult, notStarted, move, started } = useGame();
+  const [record, setRecord] = useState<number>(0);
 
   useEffect(() => {
     if (gameResult.status === "playing" && started) {
@@ -28,6 +28,19 @@ function App() {
       return () => clearInterval(id);
     }
   }, [gameResult.status, started]);
+
+  useEffect(() => {
+    if (gameResult.status === "win") {
+      const best = JSON.parse(localStorage.getItem(`best`) ?? `{}`);
+      const size = gameResult.grid.length;
+      const time = secondsOfGame.current;
+      if (best[size] === undefined || time < best[size]) {
+        best[size] = time;
+        localStorage.setItem("best", JSON.stringify(best));
+      }
+      setRecord(best[size]);
+    }
+  }, [gameResult.status]);
 
   function changeSize(size: number) {
     startGame(size);
@@ -43,8 +56,11 @@ function App() {
 
   if (notStarted) return <StartScreen onStart={startGame} />;
 
-  const min = String(Math.floor(secondsOfGame.current / 60)).padStart(2, "0");
-  const sec = String(secondsOfGame.current % 60).padStart(2, "0");
+  const convertedSec = (value: number): string => {
+    const sec = String(value % 60).padStart(2, "0");
+    const min = String(Math.floor(value / 60)).padStart(2, "0");
+    return `${min}:${sec}`;
+  };
 
   return (
     <div className={styles.game}>
@@ -64,9 +80,10 @@ function App() {
 
         {gameResult.status !== "playing" && (
           <div className={styles.result}>
-            <p>
-              Время: {min}:{sec}
-            </p>
+            <p>Время: {convertedSec(secondsOfGame.current)}</p>
+            {gameResult.status === "win" && (
+              <p>Рекорд: {convertedSec(record)}</p>
+            )}
             <p>{RESULT_TEXT[gameResult.status]}</p>
             <button onClick={restart}>Ещё раз</button>
           </div>
