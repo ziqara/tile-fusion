@@ -20,10 +20,13 @@ export function useGame() {
     status: "playing",
   });
 
+  const [started, setStarted] = useState(false);
+
   const notStarted =
     gameResult.grid.length === 0 || gameResult.grid[0].length === 0;
 
   function move(way: Way) {
+    setStarted(true);
     setGameResult((prev) => {
       if (prev.grid.length === 0 || prev.grid[0].length === 0) return prev;
       if (prev.status !== "playing") return prev;
@@ -47,8 +50,9 @@ export function useGame() {
   }, []);
 
   function startGame(size: number) {
+    setStarted(false);
     setGameResult({ grid: start(size), status: "playing" });
   }
 
-  return { startGame, gameResult, notStarted, move };
+  return { startGame, gameResult, notStarted, move, started };
 }
